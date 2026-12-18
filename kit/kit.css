@@ -20,6 +20,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:14px}
 .strip a{color:#fff}
 .hero{padding-block:22px 10px}
 .hero p{max-width:70ch;color:var(--mute);margin-top:8px}
+.hero .contact{font-size:14px;margin:6px 0 0}
 .note{display:inline-block;background:var(--pale);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:13px;color:var(--mute)}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}

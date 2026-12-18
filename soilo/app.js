@@ -91,7 +91,7 @@ function anomalies(devs,thr){
 }
 
 const DATA=generate();
-const TABS=[{id:'dashboard',label:'Monitoring dashboard'},{id:'quality',label:'Sensor data quality'},{id:'assistant',label:'AI insights assistant'},{id:'project',label:'My IoT garden project'},{id:'value',label:'Business value'},{id:'demo',label:'Demo script'}];
+const TABS=[{id:'dashboard',label:'Monitoring dashboard'},{id:'quality',label:'Sensor data quality'},{id:'assistant',label:'AI insights assistant'},{id:'project',label:'My IoT garden project'},{id:'value',label:'Business value'},{id:'demo',label:'Demo script',hidden:true}];
 
 function App(){
   const route=useHash(TABS);
@@ -194,10 +194,10 @@ function App(){
       <li>Score answer accuracy and the unsupported-claim rate; check every number is traceable to source rows.</li>
       <li>Include questions that should be refused, as I did in QueryPilot (5 of 5 refused correctly).</li></ul></section>`,
   project:html`<section><h2>Medicinal garden plant-health monitoring, IIITDM Jabalpur <${Badge} k="done"/></h2>
-      <p>My college project: an environmental monitoring system for the institute’s medicinal garden. I contributed to the ideation, wrote the device code, set up the connectivity and dashboards, analysed the readings, and took part in the short on-site installation.</p>
+      <p>My college project: an environmental monitoring system for the institute’s medicinal garden. I contributed to the ideation, coding, connectivity and analysis, and took part in the short on-site installation.</p>
       <div class="arch">
         <div><b>Sensors</b>Temperature, humidity and water level</div>
-        <div><b>ESP32</b>Reads sensors, sends data over Wi-Fi</div>
+        <div><b>ESP32</b>Reads the sensors and sends readings to the cloud</div>
         <div><b>Blynk</b>Mobile monitoring</div>
         <div><b>ThingsBoard</b>Dashboards and history</div>
         <div><b>Analysis</b>Reviewing readings and trends</div></div></section>
@@ -209,7 +209,7 @@ function App(){
         <li>An assistant that answers only from the readings and declines unsupported advice.</li></ul></div>
       <div class="zone"><h3>Since then</h3><ul class="tight">
         <li>Data Analyst Intern, Care.fi: funnel KPIs, data validation, reporting to Product and Operations.</li>
-        <li>BI & Revenue Operations Intern, IVISH: 50,000+ records validated, 8+ KPI dashboards.</li>
+        <li>BI & Revenue Operational Analyst Intern, IVISH: 50,000+ records validated, 8+ KPI dashboards.</li>
         <li>QueryPilot: AI text-to-SQL with a benchmark of 24 of 26 correct (92.3%).</li></ul></div></section>`,
   value:html`<${Value}
       problem=${html`<p>Environmental readings come from many devices, plots and sites. Gaps, faulty sensors and duplicates make it hard to trust dashboards, sustainability evidence and AI-generated insights built on them.</p>`}

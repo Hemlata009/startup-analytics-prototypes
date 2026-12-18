@@ -100,10 +100,11 @@ GROUP BY 1 ORDER BY 1 LIMIT 500;`,
  {k:/how are (we|sales) doing|performance|good month/,q:'How are sales doing?',bad:'amb',
   text:'This question is ambiguous, so no SQL was generated. Which metric (revenue, orders or average order value) and which period? For example: “What was revenue by month in 2026?”'}];
 
-const TABS=[{id:'ask',label:'Ask in plain English'},{id:'overview',label:'Sales overview'},{id:'metrics',label:'Metric consistency'},{id:'benchmark',label:'QueryPilot benchmark'},{id:'value',label:'Business value'},{id:'demo',label:'Demo script'}];
+const TABS=[{id:'ask',label:'Ask in plain English'},{id:'overview',label:'Sales overview'},{id:'metrics',label:'Metric consistency'},{id:'benchmark',label:'QueryPilot benchmark'},{id:'value',label:'Business value'},{id:'demo',label:'Demo script',hidden:true}];
 
 function Ask(){
-  const [log,setLog]=useState([]);const [q,setQ]=useState('');
+  // opens with the first question already answered, so the flow is visible at once
+  const [log,setLog]=useState(()=>[{t:Q[0].q,m:Q[0],res:Q[0].run()}]);const [q,setQ]=useState('');
   const go=t=>{t=(t||'').trim();if(!t)return;const s=t.toLowerCase();const m=Q.find(x=>x.k.test(s));
     setLog(l=>[{t,m,res:m&&!m.bad?m.run():null},...l]);setQ('')};
   return html`<div class="chat">

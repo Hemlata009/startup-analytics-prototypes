@@ -65,7 +65,7 @@ function generate(){
 }
 
 const ALL=generate();
-const TABS=[{id:'dashboard',label:'Patient journey dashboard'},{id:'discharge',label:'Beds & discharge'},{id:'assistant',label:'Operations assistant'},{id:'carefi',label:'My Care.fi case study'},{id:'value',label:'Business value'},{id:'demo',label:'Demo script'}];
+const TABS=[{id:'dashboard',label:'Patient journey dashboard'},{id:'discharge',label:'Beds & discharge'},{id:'assistant',label:'Operations assistant'},{id:'carefi',label:'My Care.fi case study'},{id:'value',label:'Business value'},{id:'demo',label:'Demo script',hidden:true}];
 
 function analyse(E){
   const flagged=E.filter(e=>e.consultMissing||e.outOfOrder);
@@ -151,7 +151,7 @@ function App(){
         <${Line} height=${220} xLabels=${hours.map(h=>h+':00')} yFmt=${v=>num(v)+'m'}
           series=${[{name:'Median',color:'var(--s1)',values:byHour.map(a=>a.length?median(a):null)},{name:'P90',color:'var(--s2)',values:byHour.map(a=>a.length?quant(a,.9):null)}]}/></div></section>
     <section class="panel"><h3>Stage-level completion and drop-off</h3>
-      <${Table} cols=${[{k:'s',h:'Stage'},{k:'e',h:'Entered',num:true},{k:'c',h:'Completed',num:true},{k:'r',h:'Completion',num:true,f:r=>pct(r.c,r.e)},{k:'drop',h:'Drop-off reason'},{k:'m',h:'Median',num:true,f:r=>r.m==null?'–':num(r.m,r.u==='min'?0:1)+' '+r.u},{k:'p',h:'P90',num:true,f:r=>r.p==null?'–':num(r.p,r.u==='min'?0:1)}]} rows=${stages}/></section>
+      <${Table} cols=${[{k:'s',h:'Stage'},{k:'e',h:'Entered',num:true},{k:'c',h:'Completed',num:true},{k:'r',h:'Completion',num:true,f:r=>pct(r.c,r.e)},{k:'drop',h:'Drop-off reason'},{k:'m',h:'Median',num:true,f:r=>r.m==null?'–':num(r.m,r.u==='min'?0:1)+' '+r.u},{k:'p',h:'P90',num:true,f:r=>r.p==null?'–':num(r.p,r.u==='min'?0:1)+(r.u==='min'?' min':' h')}]} rows=${stages}/></section>
     <section class="panel"><h3>By department</h3>
       <${Table} cols=${[{k:'name',h:'Department'},{k:'reg',h:'Registered',num:true},{k:'med',h:'Median wait',num:true},{k:'p90',h:'P90 wait',num:true},{k:'lw',h:'LWBS',num:true},{k:'adm',h:'Admitted',num:true},{k:'dt',h:'Discharge TAT',num:true}]} rows=${deptRows}/></section>
     <section><h2>Actionable insights</h2><p class="mute">Computed on all departments and payers for the four weeks.</p><${Insights} items=${insights}/></section>`,

@@ -29,9 +29,9 @@ function Shell({company,title,lede,tabs,route,children}){
     <span><b>Proof of work for ${company}</b> · prepared by Hemlata, Data Analyst / AI Data Analyst</span>
     <span>Independent prototype · synthetic data · not affiliated with ${company}</span>
   </div></div>
-  <header class="wrap hero"><h1>${title}</h1><p>${lede}</p></header>
+  <header class="wrap hero"><h1>${title}</h1><p>${lede}</p><p class="contact">Hemlata · hemlata09h@gmail.com · <a href="https://www.linkedin.com/in/hemlata009">LinkedIn</a>${' · '}<a href="https://github.com/hemlata009">GitHub</a>${' · '}<a href="https://hemlata-portfolio-snowy.vercel.app">Portfolio</a></p></header>
   <nav class="tabs" aria-label="Sections"><div class="wrap">
-    ${tabs.map(t=>html`<a key=${t.id} href=${'#'+t.id} aria-current=${route===t.id?'page':null}>${t.label}</a>`)}
+    ${tabs.filter(t=>!t.hidden||route===t.id).map(t=>html`<a key=${t.id} href=${'#'+t.id} aria-current=${route===t.id?'page':null}>${t.label}</a>`)}
   </div></nav>
   <main class="wrap">${children}</main>
   <footer><div class="wrap">
@@ -99,7 +99,8 @@ function Table({cols,rows,cls}){
 
 // Simulated assistant: deterministic rules over the synthetic data, never a real LLM.
 function Assistant({intro,suggestions,answer,placeholder}){
-  const [log,setLog]=useState([]);const [q,setQ]=useState('');const end=useRef(null);
+  // opens with the first suggested question already answered, so the tool is shown in use
+  const [log,setLog]=useState(()=>[{q:suggestions[0],a:answer(suggestions[0])}]);const [q,setQ]=useState('');const end=useRef(null);
   const ask=t=>{t=(t||'').trim();if(!t)return;setLog(l=>[...l,{q:t,a:answer(t)}]);setQ('')};
   useEffect(()=>{end.current&&end.current.scrollIntoView({block:'nearest'})},[log]);
   return html`<div class="chat">

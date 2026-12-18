@@ -49,7 +49,7 @@ function evalAt(rows,t){
 function kappaHumans(rows){let a=0,b=0,c=0,d=0;for(const x of rows){const p=x.rubric>=3.5,q=x.rubric2>=3.5;if(p&&q)a++;else if(p)b++;else if(q)c++;else d++}
   const n=a+b+c+d,po=(a+d)/n,pe=((a+b)*(a+c)+(c+d)*(b+d))/(n*n);return{agree:po,kappa:(po-pe)/(1-pe)}}
 
-const TABS=[{id:'dashboard',label:'Recruitment funnel'},{id:'ai',label:'AI screening evaluation'},{id:'assistant',label:'Hiring insights assistant'},{id:'value',label:'Business value'},{id:'demo',label:'Demo script'}];
+const TABS=[{id:'dashboard',label:'Recruitment funnel'},{id:'ai',label:'AI screening evaluation'},{id:'assistant',label:'Hiring insights assistant'},{id:'value',label:'Business value'},{id:'demo',label:'Demo script',hidden:true}];
 
 function App(){
   const route=useHash(TABS);
